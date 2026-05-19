@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saif DK - Ultimate Motorsport Presentation 2026</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Saif DK - Ultimate Motorsport Presentation 2026_files/css2" rel="stylesheet" id="local-font">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Core Design System stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- WebGL Canvas Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Animated Noise Overlay -->
+    <div class="animated-noise"></div>
+    <div class="cyber-grid"></div>
+
+    <!-- Background Blurs -->
+    <div class="blur-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Cinematic Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Cinematic Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader-scanlines"></div>
+        <div class="loader-ui">
+            <div class="loader-gauge">
+                <svg>
+                    <circle class="bg-circle" cx="75" cy="75" r="70"></circle>
+                    <circle class="glow-circle" id="loader-circle" cx="75" cy="75" r="70"></circle>
+                </svg>
+                <div class="loader-num" id="loader-num">00%</div>
+            </div>
+            <div class="loader-text">تهيئة نظام تليميتري السباق... <span>TELEMETRY READY</span></div>
+        </div>
+    </div>
+
+    <!-- Futuristic Glassmorphism Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/sdk-2.png" alt="SDK Logo" onerror="this.src='sdk-2.png'">
+            <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/dk_garage_logo.png" alt="DK Garage Logo" onerror="this.src='dk_garage_logo.png'">
+        </div>
+        <ul class="nav-links">
+            <li class="nav-link active" data-section="0"><a href="#hero">المقدمة</a></li>
+            <li class="nav-link" data-section="1"><a href="#philosophy">فلسفة الرعاية</a></li>
+            <li class="nav-link" data-section="2"><a href="#about">سيف DK</a></li>
+            <li class="nav-link" data-section="3"><a href="#career">لوحة الشرف</a></li>
+            <li class="nav-link" data-section="4"><a href="#intl">المحافل الدولية</a></li>
+            <li class="nav-link" data-section="5"><a href="#machine">المواصفات الفنية</a></li>
+            <li class="nav-link" data-section="6"><a href="#garage">كراج DK HUB</a></li>
+            <li class="nav-link" data-section="7"><a href="#roi">البيانات والعوائد</a></li>
+            <li class="nav-link" data-section="8"><a href="#points">نقاط التفاعل</a></li>
+            <li class="nav-link" data-section="9"><a href="#packages">باقات الرعاية</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="#contact" class="btn-premium magnetic" id="nav-cta-btn">
+                <span class="btn-text">اكتشف الشراكة <i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+        </div>
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Fullscreen Hamburger Overlay Menu -->
+    <div class="menu-overlay" id="menu-overlay">
+        <div class="menu-content">
+            <ul class="menu-links">
+                <li class="menu-link"><a href="#hero">المقدمة</a></li>
+                <li class="menu-link"><a href="#philosophy">فلسفة الرعاية</a></li>
+                <li class="menu-link"><a href="#about">سيف DK</a></li>
+                <li class="menu-link"><a href="#career">لوحة الشرف</a></li>
+                <li class="menu-link"><a href="#intl">المحافل الدولية</a></li>
+                <li class="menu-link"><a href="#machine">المواصفات الفنية</a></li>
+                <li class="menu-link"><a href="#garage">كراج DK HUB</a></li>
+                <li class="menu-link"><a href="#roi">البيانات والعوائد</a></li>
+                <li class="menu-link"><a href="#points">نقاط التفاعل</a></li>
+                <li class="menu-link"><a href="#packages">باقات الرعاية</a></li>
+                <li class="menu-link"><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Floating Track HUD (Active Tracker) -->
+    <div class="track-hud">
+        <div class="hud-dot active" data-section="0"></div>
+        <div class="hud-line">
+            <div class="hud-fill" id="hud-track-fill"></div>
+        </div>
+        <div class="hud-dot" data-section="10"></div>
+    </div>
+
+    <!-- Main Page Contents -->
+    <div class="page-wrapper" id="smooth-content">
+
+        <!-- 1. HERO (COVER LAYOUT) -->
+        <section id="hero" class="hud-section">
+            <div class="hero-logos">
+                <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/sdk-2.png" alt="SDK Logo" class="hero-logo-box" onerror="this.src='sdk-2.png'">
+                <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/dk_garage_logo.png" alt="DK Garage Logo" class="hero-logo-box" onerror="this.src='dk_garage_logo.png'">
+            </div>
+            <div class="hero-badge reveal-text-words">المنصة الرسمية لرياضة الدرفت والسيارات في العراق</div>
+            <h1 class="hero-title reveal-text-chars" id="hero-main-title">سيف "DK" الكعبي</h1>
+            <div class="hero-subtitle reveal-text-words">DK MOTORSPORT PARTNERSHIP DECK 2026</div>
+            <p class="hero-desc reveal-text-words">
+                المنصة الرياضية والتسويقية الرسمية المعتمدة: ASOK | كراج الأداء العالي: DK GARAGE
+            </p>
+            <div class="hero-cta">
+                <a href="#philosophy" class="btn-premium magnetic" style="padding: 15px 40px; font-size: 15px;">
+                    <span class="btn-text">اكتشف الشراكة الاستراتيجية <i class="fa-solid fa-chevron-down" style="margin-right: 8px;"></i></span>
+                </a>
+            </div>
+            <div class="scroll-down-hud">
+                <div class="mouse-icon"><div class="mouse-wheel"></div></div>
+                <div class="scroll-text">مرر للأسفل</div>
+            </div>
+        </section>
+
+        <!-- 2. PHILOSOPHY -->
+        <section id="philosophy" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">فلسفة الرعاية الحليفة</div>
+                    <h2 class="section-title reveal-text-words">شراكة تسويقية ذكية بمفهوم رياضي جديد<span>BRAND PLATFORM</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        الاستثمار الرياضي الحديث يتجاوز وضع ملصق صامت؛ نحن نقدم لشركائنا منصة تفاعلية متكاملة تضمن الوصول لآلاف الشغوفين ومجتمعات المحركات بشكل حي ومستدام.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>ROI</span>
+                            عائد استثماري مدروس ومبني على محتوى رقمي ممتد
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>IMPACT</span>
+                            تحويل الحماس والإثارة داخل الحلبة إلى ولاء تجاري للمنتج
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-visual-wrapper">
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/drift_1.jpg" alt="Drift Action 1" onerror="this.src='drift_1.jpg'">
+                        <div class="slot-title">DRIFT ACTION 1</div>
+                    </div>
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/drift_2.jpg" alt="Drift Action 2" onerror="this.src='drift_2.jpg'">
+                        <div class="slot-title">DRIFT ACTION 2</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT DK -->
+        <section id="about" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">الريادة الرياضية والتجارية</div>
+                    <h2 class="section-title reveal-text-words">من هو سيف "DK" الكعبي؟<span>WHO IS DK</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        سيف "DK" أحد أبرز مؤسسي ثقافة الدرفت الحديثة في العراق. يجمع بين مهارة القيادة الاحترافية كمتسابق دولي، والقدرة التقنية كمالك ومدير لـ DK GARAGE لتعديل وصناعة السيارات عالية الأداء.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>LEADER</span>
+                            تأثير قيادي ممتد يجمع الجانب الرياضي بالفني الميكانيكي
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>EXPERT</span>
+                            بناء وتطوير السيارات الرياضية تحت اسم كراج DK المعتمد
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-visual-wrapper">
+                    <div class="img-slot tilt-target" style="flex: 1.5;">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/driver_portrait.jpg" alt="Saif DK Portrait" onerror="this.src='driver_portrait.jpg'">
+                        <div class="slot-title">SAIF DK AL-KAABI</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CAREER HIGHLIGHTS -->
+        <section id="career" class="hud-section" style="flex-direction: column; align-items: flex-start; justify-content: center;">
+            <div class="section-tag">لوحة الشرف والبطولات</div>
+            <h2 class="section-title reveal-text-words" style="margin-bottom: 20px;">تاريخ حافل بالإنجازات والصدارة المحلية<span>CAREER HIGHLIGHTS</span></h2>
+            
+            <div class="timeline-grid">
+                <div class="timeline-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="timeline-year">2011 <i class="fa-solid fa-trophy"></i></div>
+                    <p class="timeline-desc">تأسيس والمشاركة الفعالة في أولى بطولات الدرفت الرسمية والحديثة في العراق.</p>
+                </div>
+                <div class="timeline-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="timeline-year">2012 <i class="fa-solid fa-crown"></i></div>
+                    <p class="timeline-desc">🏆 التتويج بلقب ملك الدرفت رسميًا في بطولة بابل وفعاليات مهبط البصرة.</p>
+                </div>
+                <div class="timeline-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="timeline-year">2013 <i class="fa-solid fa-medal"></i></div>
+                    <p class="timeline-desc">🏆 انتزاع المركز الأول في بطولة نادي بغداد الاستعراضية الكبرى.</p>
+                </div>
+                <div class="timeline-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="timeline-year">2014 <i class="fa-solid fa-award"></i></div>
+                    <p class="timeline-desc">🥈 المركز الثاني في بطولة بابل للدرفت بحضور جماهيري حاشد وتغطية إعلامية متميزة.</p>
+                </div>
+                <div class="timeline-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="timeline-year">2016 <i class="fa-solid fa-fire"></i></div>
+                    <p class="timeline-desc">🏆 بطل ومستعرض مميز في بطولة حلبة أربيل للدرفت الاحترافية المفتوحة.</p>
+                </div>
+                <div class="timeline-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="timeline-year">2021 <i class="fa-solid fa-flag-checkered"></i></div>
+                    <p class="timeline-desc">🔥 حضور ميداني ريادي واستعراض البصرة التاريخي لتنشيط الرياضة في مناطق الجنوب.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERNATIONAL STAGE -->
+        <section id="intl" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">الامتداد الإقليمي والدولي</div>
+                    <h2 class="section-title reveal-text-words">تمثيل العراق في المحافل والبطولات الدولية<span>INTERNATIONAL STAGE</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        امتد تأثير الفريق إلى الحلبات الإقليمية الكبرى، ممثلاً الراية العراقية في أعتى بطولات الشرق الأوسط للدرفت، مما يمنح الشركاء ظهوراً عابراً للحدود.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>2016</span>
+                            بطولة ريد بول عمان وكوموهو درفت (سلطنة عمان)
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>2017</span>
+                            بطولة ريد بول للشرق الأوسط (المملكة الأردنية)
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>2019</span>
+                            بطولة ريد بول الاحترافية الكبرى (تركيا)
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>2020</span>
+                            بطولة العالم لسباقات الدرفت الرسمية (جمهورية مصر)
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-visual-wrapper">
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/international_1.jpg" alt="International Race 1" onerror="this.src='international_1.jpg'">
+                        <div class="slot-title">INTERNATIONAL ACTION 1</div>
+                    </div>
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/international_2.jpg" alt="International Race 2" onerror="this.src='international_2.jpg'">
+                        <div class="slot-title">INTERNATIONAL ACTION 2</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. THE MACHINE SPEC -->
+        <section id="machine" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">الوحش الميكانيكي</div>
+                    <h2 class="section-title reveal-text-words">سيارات السباق الحالية للمنافسات<span>THE MACHINE SPEC</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        مركبات ومجسمات مجهزة ميكانيكياً وهندسيًا بأعلى مستويات الاحترافية لتتحمل ظروف الانجراف القاسي وتلفت عدسات التغطيات التلفزيونية والرقمية.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>PRO ANGLE</span>
+                            هيكل بناء "برو درفت" مطور ومطابق للأنظمة الدولية
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>DK BUILT</span>
+                            تعديل وصناعة ميكانيكية دقيقة وهندسية بالكامل داخل كراجنا
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-visual-wrapper">
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/car_1.jpg" alt="Race Car 1" onerror="this.src='car_1.jpg'">
+                        <div class="slot-title">THE BEAST ENGINE</div>
+                    </div>
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/car_2.jpg" alt="Race Car 2" onerror="this.src='car_2.jpg'">
+                        <div class="slot-title">CHASSIS SPEC</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DK GARAGE HUB -->
+        <section id="garage" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">العمق الفني والتجاري المستدام</div>
+                    <h2 class="section-title reveal-text-words">كراج DK HUB لتعديل وصيانة الأداء العالي<span>DK GARAGE HUB</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        كراج DK ليس مجرد ورشة؛ هو المقر الرئيسي والقلب النابض لمجتمع وعشاق السيارات الرياضية والمعدلة، يستقطب شهرياً مئات الملاك والزبائن مما يتيح تسويقاً حقيقياً ومباشراً للشركاء.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>TUNING</span>
+                            تجهيز وتصفير كامل لسيارات الميدان والسباقات
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>MARKET</span>
+                            نقطة بيع وعرض حية ومباشرة لمنتجات وزيوت الشركاء
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-visual-wrapper">
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/garage_1.jpg" alt="Garage View 1" onerror="this.src='garage_1.jpg'">
+                        <div class="slot-title">PERFORMANCE HUB</div>
+                    </div>
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/garage_2.jpg" alt="Garage View 2" onerror="this.src='garage_2.jpg'">
+                        <div class="slot-title">DK WORKSHOP</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. DATA & ROI -->
+        <section id="roi" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">الاستثمار القائم على البيانات</div>
+                    <h2 class="section-title reveal-text-words">الأرقام التسويقية وعوائد الوصول للشركاء<span>DATA &amp; ROI</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        نحن لا نبيع مساحات إعلانية تقليدية، بل نوفر وصولاً حقيقياً مدعوماً بالأرقام والتفاعل لضمان أعلى مستويات الوعي والانتشار لعلامتك التجارية.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>DIRECT</span>
+                            حركة وتواجد كثيف للجمهور المستهدف والملاك بالمقر الرئيسي
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>ENGAGED</span>
+                            تغطيات رقمية مستمرة وحضور دائم في منصات التواصل
+                        </div>
+                    </div>
+                </div>
+                <div class="data-showcase">
+                    <div class="speedometer-wrapper">
+                        <svg class="speedometer-svg">
+                            <circle class="speedometer-track" cx="140" cy="140" r="100"></circle>
+                            <circle class="speedometer-value" id="speed-meter" cx="140" cy="140" r="100"></circle>
+                        </svg>
+                        <div class="metric-content">
+                            <div class="metric-big" id="metric-counter">+0M</div>
+                            <div class="metric-tag">ANNUAL DIGITAL REACH</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 13px; color: var(--text-gray); margin-top: 25px; text-align: center;">
+                        معدل الوصول والانتشار الرقمي السنوي لصناعة المحتوى وتفاعل الجمهور المستهدف.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. AUDIENCE CONTACT -->
+        <section id="points" class="hud-section">
+            <div class="two-col-grid">
+                <div>
+                    <div class="section-tag">نقاط التفاعل الحية</div>
+                    <h2 class="section-title reveal-text-words">أين يتفاعل الجمهور مع علامتك التجارية؟<span>AUDIENCE CONTACT</span></h2>
+                    <p class="section-desc reveal-text-words">
+                        نضمن تواجد منتجات شركائنا (زيوت، إطارات، قطع غيار) في صدارة الاهتمام عبر دمجها في الفعاليات الرسمية، ومناطق العرض الخاصة، وداخل أروقة الكراج ومناطق الانتظار الحية.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item reveal-item-left">
+                            <span>GARAGE DISPLAY</span>
+                            أرفف عرض حية لمنتجات الراعي وتجربتها عملياً أمام العملاء
+                        </div>
+                        <div class="feature-item reveal-item-left">
+                            <span>TRACK DAY</span>
+                            بوثات مخصصة (Sponsor Booths) في قلب مهرجانات وحلبات السباق
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-visual-wrapper">
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/touchpoints_1.jpg" alt="Audience 1" onerror="this.src='touchpoints_1.jpg'">
+                        <div class="slot-title">TRACK SHOWROOM</div>
+                    </div>
+                    <div class="img-slot tilt-target">
+                        <div class="spotlight"></div>
+                        <img src="./Saif DK - Ultimate Motorsport Presentation 2026_files/touchpoints_2.jpg" alt="Audience 2" onerror="this.src='touchpoints_2.jpg'">
+                        <div class="slot-title">FAN INTERACTION</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. SPONSORSHIP PACKAGES -->
+        <section id="packages" class="hud-section" style="flex-direction: column; align-items: flex-start; justify-content: center;">
+            <div class="section-tag">خيارات الاستثمار المتاحة لعام 2026</div>
+            <h2 class="section-title reveal-text-words" style="text-align: center; width: 100%; margin-bottom: 20px;">باقات الرعاية والشراكة الاستراتيجية<span>SPONSORSHIP PACKAGES</span></h2>
+            
+            <div class="packages-grid">
+                <div class="pro-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="card-header">
+                        <h3>الشريك الداعم</h3>
+                        <div class="card-price">SUPPORTING</div>
+                    </div>
+                    <ul class="card-list">
+                        <li>المساحة: المصد الأمامي والخلفي للسيارة.</li>
+                        <li>الرقمي: لوجو الراعي في نهاية المقاطع الترويجية.</li>
+                        <li>الميدان: وضع الشعار على لوحة الرعاة المشتركة.</li>
+                    </ul>
+                    <a href="#contact" class="btn-premium magnetic" style="width: 100%; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); box-shadow: none;">
+                        <span class="btn-text">اختيار الباقة <i class="fa-solid fa-arrow-left"></i></span>
+                    </a>
+                </div>
+                
+                <div class="pro-card highlight reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="card-header">
+                        <h3>الشريك الرئيسي</h3>
+                        <div class="card-price" style="text-shadow: 0 0 10px var(--accent-red-glow);">TITLE SPONSOR</div>
+                    </div>
+                    <ul class="card-list">
+                        <li>المساحة: غطاء المحرك والأبواب بالكامل (مساحة سيادية).</li>
+                        <li>الرقمي: دمج كامل وحصري مسمى بالفيديوهات والمراجعات.</li>
+                        <li>الميدان: بوث خاص بالسباق، منطقة VIP، لافتة نيون رئيسية بالكراج.</li>
+                    </ul>
+                    <a href="#contact" class="btn-premium magnetic" style="width: 100%; justify-content: center;">
+                        <span class="btn-text">شريك رئيسي الآن <i class="fa-solid fa-bolt"></i></span>
+                    </a>
+                </div>
+                
+                <div class="pro-card reveal-item-up tilt-target">
+                    <div class="spotlight"></div>
+                    <div class="card-header">
+                        <h3>الراعي الرسمي</h3>
+                        <div class="card-price">OFFICIAL SPONSOR</div>
+                    </div>
+                    <ul class="card-list">
+                        <li>المساحة: الزجاج الجانبي، الخلفي، والجناح الرياضي.</li>
+                        <li>الرقمي: إشارة وتجربة مباشرة للمنتج واختبار كفاءته في المحتوى.</li>
+                        <li>الميدان: ستاند عرض منتجات خاص داخل الكراج وتوزيع هدايا.</li>
+                    </ul>
+                    <a href="#contact" class="btn-premium magnetic" style="width: 100%; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); box-shadow: none;">
+                        <span class="btn-text">اختيار الباقة <i class="fa-solid fa-arrow-left"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. CALL TO ACTION & CONTACT -->
+        <section id="contact" class="hud-section" style="min-height: 90vh;">
+            <div class="two-col-grid" style="align-items: center;">
+                <div>
+                    <div class="section-tag">دعوة للشراكة وصناعة الريادة</div>
+                    <h2 class="section-title reveal-text-words" style="color: var(--accent-red);">لنبني قصة نجاح مشتركة<span>PARTNERSHIP CO-CREATION</span></h2>
+                    <p class="section-desc reveal-text-words" style="border-right-color: var(--accent-red);">
+                        تواصل معنا لمناقشة آليات دمج علامتكم التجارية وتأكيد صدارتها وتفوقها التجاري في السوق العراقي والإقليمي عبر حلبات ريادة محركات السيارات والدرفت.
+                    </p>
+                </div>
+                <div style="display: flex; justify-content: center; width: 100%;">
+                    <div class="contact-box reveal-item-up">
+                        <div class="contact-row">
+                            <i class="fa-solid fa-envelope"></i>
+                            <div>
+                                <div style="font-size: 12px; color: var(--text-gray);">📩 EMAIL:</div>
+                                <a href="mailto:partnership@dkmotorsport.co">partnership@dkmotorsport.co</a>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fa-solid fa-globe"></i>
+                            <div>
+                                <div style="font-size: 12px; color: var(--text-gray);">🌐 WEB:</div>
+                                <a href="http://www.dkmotorsport.co" target="_blank">www.dkmotorsport.co</a>
+                            </div>
+                        </div>
+                        <div class="contact-row" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px;">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div style="font-size: 14px; color: #fff;">
+                                DK Motorsport — البصرة، جمهورية العراق
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bottom HUD Navigation Controller -->
+    <div class="hud-navigation">
+        <button class="hud-btn" id="prev-btn"><i class="fa-solid fa-chevron-right" style="margin-left: 5px;"></i> السابق</button>
+        <div class="hud-indicator" id="hud-progress">01 / 11</div>
+        <button class="hud-btn" id="next-btn">التالي <i class="fa-solid fa-chevron-left" style="margin-right: 5px;"></i></button>
+    </div>
+
+    <!-- Local Animation & WebGL Libraries (Offline-Ready) -->
+    <script src="lib/three.min.js"></script>
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/ScrollTrigger.min.js"></script>
+    <script src="lib/lenis.min.js"></script>
+    <script src="lib/split-type.min.js"></script>
+
+    <!-- Fallback CDN Scripts (in case local scripts fail) -->
+    <!--
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    -->
+
+    <!-- Main Custom JS Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>
