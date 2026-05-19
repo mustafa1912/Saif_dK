@@ -62,14 +62,15 @@ Saif_dK/
 │   ├── lenis.min.js                                  # التمرير الفاخر والناعم (Lenis Smooth Scroll)
 │   └── split-type.min.js                             # تقسيم الكلمات والحروف للحركات التفاعلية (SplitType)
 ├── css2                                              # ملف التنسيق الموضعي والخطوط
-├── sdk-2.png                                         # شعار الهوية البصرية الرسمي لـ Saif DK
-├── dk_garage_logo.png                                # شعار كراج DK Garage
-├── driver_portrait.jpg                               # الصورة الرسمية الشخصية للبطل سيف الكعبي
-├── car_1.jpg & car_2.jpg                             # صور الوحوش الميكانيكية للسباقات
-├── drift_1.jpg & drift_2.jpg                         # صور استعراضات الدرفت في الحلبات
-├── international_1.jpg & international_2.jpg         # صور المشاركات الإقليمية والدولية (الأردن، تركيا، عمان، مصر)
-├── garage_1.jpg & garage_2.jpg                       # صور كراج وورشة الأداء العالي DK GARAGE HUB
-├── touchpoints_1.jpg & touchpoints_2.jpg             # صور تفاعل الجماهير ومناطق العرض الخاصة
+├── images/                                           # مجلد الصور المنظم للموقع
+│   ├── sdk-2.png                                     # شعار الهوية البصرية الرسمي لـ Saif DK
+│   ├── dk_garage_logo.png                            # شعار كراج DK Garage
+│   ├── driver_portrait.jpg                           # الصورة الرسمية الشخصية للبطل سيف الكعبي
+│   ├── car_1.jpg & car_2.jpg                         # صور الوحوش الميكانيكية للسباقات
+│   ├── drift_1.jpg & drift_2.jpg                     # صور استعراضات الدرفت في الحلبات
+│   ├── international_1.jpg & international_2.jpg     # صور المشاركات الإقليمية والدولية (الأردن، تركيا، عمان، مصر)
+│   ├── garage_1.jpg & garage_2.jpg                   # صور كراج وورشة الأداء العالي DK GARAGE HUB
+│   └── touchpoints_1.jpg & touchpoints_2.jpg         # صور تفاعل الجماهير ومناطق العرض الخاصة
 └── README.md                                         # هذا الملف الإرشادي والتوثيقي للمشروع
 ```
 
